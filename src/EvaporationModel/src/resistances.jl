@@ -108,7 +108,7 @@ Calculate the friction velocity from the wind speed at a given height assuming a
 - `z_obs`: Height of the wind speed measurement [m]
 - `d`: Displacement height [m]
 - `z_0m`: Roughness length for momentum transfer [m]
-- `ψ_m`: Stability correction for momentum transfer [m], default = 0
+- `ψ_m`: Integrated stability correction for momentum transfer [-], default = 0
 
 # Returns
 - `u_star`: Friction velocity [m/s]
@@ -116,14 +116,14 @@ Calculate the friction velocity from the wind speed at a given height assuming a
 # Details
 The friction velocity is calculated using the logarithmic wind profile equation, given by:
 
-``u(z) = \frac{u^*}{k} \ln \left( \frac{z - d}{z_{0m}} \right) - \psi_m``
+``u(z) = \frac{u^*}{k} \left[ \ln \left( \frac{z - d}{z_{0m}} \right) - \psi_m \right]``
 
 For more info on how to calculate ``\psi_m``, see the
 [Bigleaf package documentation](https://earthyscience.github.io/Bigleaf.jl/dev/stability_correction/#Bigleaf.stability_parameter)
 """
 function ustar_from_u(u, z_obs, d, z_0m, ψ_m=of_value_type(z_0m, 0))
     T = value_type(z_0m)
-    return T(BigleafConstants().k) * (u + ψ_m) / log((z_obs - d) / z_0m)
+    return T(BigleafConstants().k) * u / (log((z_obs - d) / z_0m) - ψ_m)
 end
 
 """

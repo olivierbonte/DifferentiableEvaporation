@@ -41,6 +41,7 @@ function site_forcing(
         VPD_a=forcing(FT.(ds.VPD[:]) .* 100), # hPa -> Pa
         P=forcing(ds.Precip[:]),
         SW_in=forcing(ds.SWdown[:]),
+        LW_in=forcing(ds.LWdown[:]),
         LAI=forcing(ds.LAI[:]),
         lon=FT(ds.longitude[1]),
         utc_offset=FT(NetCDF.ncgetatt(file, "time", "UTC_offset")),
